@@ -45,7 +45,7 @@ flowchart LR
 
 ## Runnable illustration
 
-The [bilingual content resolution example](../examples/content-resolution/README.md) demonstrates locale selection, publication filtering and deterministic unit tests with synthetic data. It is independently written portfolio code, not the production implementation.
+The [bilingual content resolution example](../examples/content-resolution/README.md) demonstrates locale selection, publication filtering, a strict TypeScript response contract and deterministic tests with synthetic data. Three tests exercise the Python CLI from Node.js. The illustrative Dockerfile and inactive manual CI template document a test/build/smoke workflow without deployment; their execution is pending. It is independently written portfolio code, not the production implementation.
 
 ## Next portfolio additions
 

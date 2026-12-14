@@ -59,6 +59,6 @@ The project is developed as a hands-on full-stack and DevOps portfolio with AI-a
 
 ## Repository status
 
-This edition contains architecture and engineering documentation plus a small, independently written [runnable Python example](examples/content-resolution/README.md) with nine unit tests. It uses synthetic records and illustrates a concept rather than reproducing the private implementation. A full-stack demonstration and further selected code samples remain planned. No production configuration, credentials or user records are distributed here.
+This edition contains architecture and engineering documentation plus a small, independently written [runnable Python example](examples/content-resolution/README.md) with Python and TypeScript contract tests (16 passing tests locally). It uses synthetic records and illustrates a concept rather than reproducing the private implementation. A non-active Docker/CI illustration is included; its container and hosted CI execution remain unverified. A full React/Django demonstration and further selected code samples remain planned. No production configuration, credentials or user records are distributed here.
 
 Last reviewed: 14 December 2026.
