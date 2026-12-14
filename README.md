@@ -2,7 +2,7 @@
 
 **Technical portfolio · Public beta · Active development**
 
-[Visit SOLROSOR](https://solrosor.se) · [Architecture](docs/architecture.md) · [Engineering case studies](docs/engineering.md)
+[Visit SOLROSOR](https://solrosor.se) · [Architecture](docs/architecture.md) · [Engineering case studies](docs/engineering.md) · [Runnable Python example](examples/content-resolution/README.md)
 
 SOLROSOR is a bilingual, mobile-first community website for Ukrainians living in Sweden. It brings Ukrainian- and Swedish-language editorial content, community information and practical resources into a single accessible experience.
 
@@ -59,6 +59,6 @@ The project is developed as a hands-on full-stack and DevOps portfolio with AI-a
 
 ## Repository status
 
-This first edition contains architecture and engineering documentation. Standalone runnable examples and selected code samples are planned, subject to review; they are not included yet. No production configuration, credentials or user records are distributed here.
+This edition contains architecture and engineering documentation plus a small, independently written [runnable Python example](examples/content-resolution/README.md) with nine unit tests. It uses synthetic records and illustrates a concept rather than reproducing the private implementation. A full-stack demonstration and further selected code samples remain planned. No production configuration, credentials or user records are distributed here.
 
 Last reviewed: 14 December 2026.

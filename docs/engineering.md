@@ -43,9 +43,13 @@ flowchart LR
 
 **Trade-off:** Automated tests do not establish complete security or accessibility. Recovery procedures must be validated against compatibility and data-preservation requirements.
 
+## Runnable illustration
+
+The [bilingual content resolution example](../examples/content-resolution/README.md) demonstrates locale selection, publication filtering and deterministic unit tests with synthetic data. It is independently written portfolio code, not the production implementation.
+
 ## Next portfolio additions
 
-- Small, self-contained code examples with synthetic data.
+- Further self-contained code examples with synthetic data.
 - A runnable local demonstration with reproducible tests.
 - Selected performance measurements with stated methods and baselines.
 - Public-page screenshots after content and image-rights review.
