@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+examples/content-resolution/build/
+examples/full-stack/frontend/node_modules/
+examples/full-stack/frontend/dist/
+examples/full-stack/frontend/contract-build/
