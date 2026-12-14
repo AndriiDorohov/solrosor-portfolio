@@ -4,10 +4,10 @@
 
 ## Design goals
 
-SOLROSOR is designed around bilingual editorial publishing, mobile-first usability, maintainability and economical operation. It uses a conventional web/API/CMS/data split rather than introducing a distributed platform without a demonstrated need.
+SOLROSOR is designed around bilingual editorial publishing, mobile-first usability, maintainability and economical operation. It uses a conventional web/API/CMS/data split.
 
 ```mermaid
-flowchart LR
+flowchart TD
     Visitor[Public visitor] --> Web[React Router SSR]
     Web --> Content[Content API]
     Editor[Authorized editor] --> CMS[Wagtail CMS]
@@ -32,13 +32,13 @@ This diagram illustrates logical responsibilities. It deliberately omits host to
 
 ## Key decisions
 
-**Server-side rendering:** Render public pages on the server for meaningful initial HTML and a clear separation between rendering and editorial content. SSR adds server-runtime and caching complexity compared with a static site.
+**Server-side rendering.** Render public pages on the server for meaningful initial HTML and a clear separation between rendering and editorial content. SSR adds server-runtime and caching complexity compared with a static site.
 
-**Headless editorial workflow:** Keep public presentation in React and content management in Wagtail. Editors can manage content without directly editing frontend source. This creates an API contract that requires coordinated validation.
+**Headless editorial workflow.** Keep public presentation in React and content management in Wagtail. Editors can manage content without directly editing frontend source. This creates an API contract that requires coordinated validation.
 
-**Relational storage:** Use PostgreSQL for structured content and relationships. Database changes need migration planning and recovery awareness.
+**Relational storage.** Use PostgreSQL for structured content and relationships. Database changes need migration planning and recovery awareness.
 
-**Single-host container orchestration:** Use Docker Compose and a reverse proxy instead of Kubernetes for the current scale. This reduces operational overhead but does not provide multi-host high availability.
+**Single-host container orchestration.** Use Docker Compose and a reverse proxy for the current scale. The current deployment operates on a single VPS.
 
 ## Privacy and accessibility
 
@@ -48,4 +48,4 @@ Keyboard navigation, responsive reflow and automated accessibility checks are pa
 
 ## Scope of this document
 
-This is a high-level architecture overview, not an installation guide, security certification or current production inventory. It contains no production configuration or private implementation details.
+The diagram and component table describe the live platform. See the [demo documentation](../examples/full-stack/README.md) for its local request and response flow.

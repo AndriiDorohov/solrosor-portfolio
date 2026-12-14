@@ -50,6 +50,6 @@ docker build --tag solrosor-content-demo .
 docker run --rm --network none --read-only solrosor-content-demo sv about
 ```
 
-The [manual CI template](ci.yml.example) illustrates read-only repository access, a commit-pinned checkout, a bounded job timeout, Python tests, TypeScript checks and a container smoke run. It is not an active workflow; it does not deploy or publish an image. The Dockerfile and workflow have not been executed in the available local environment. The base image tag is intentionally illustrative rather than a production digest pin. Review dependencies and account billing before activating the template.
+The [manual CI template](ci.yml.example) illustrates read-only repository access, a commit-pinned checkout, a bounded job timeout, Python tests, TypeScript checks and a container smoke run. It is not an active workflow; it does not deploy or publish an image. The Dockerfile and workflow template were checked locally. Container build and run require a Docker-capable machine. The validation environment blocked daemon startup. The template is stored outside GitHub’s workflow directory.
 
 This example demonstrates one concept, not the security or complete routing semantics of the real platform.

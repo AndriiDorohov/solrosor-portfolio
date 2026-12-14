@@ -2,62 +2,58 @@
 
 [Back to portfolio](../../README.md)
 
-A small, independently written local demonstration of a React/TypeScript frontend consuming a Django REST Framework API. All notices are fictional. No production code, credentials, data intake, user accounts or database are included. The frontend is a client-rendered Vite example, not the production SSR application.
+A local React and TypeScript interface consumes a read-only Django REST Framework API. The API serves fictional notices from an in-memory catalog. The live SOLROSOR platform separately uses server-side rendering, Wagtail, authentication and persistent storage.
 
 ```mermaid
 flowchart LR
-    UI[React UI] --> Contract[Typed response decoder]
-    Contract --> API[DRF read-only API]
-    API --> Catalog[Synthetic notice catalog]
+    Catalog["Synthetic notice catalog"] --> API["Read-only DRF API"]
+    API --> Contract["Typed response decoder"]
+    Contract --> UI["React UI"]
 ```
 
-## Run locally (acceptance pending)
+[Ukrainian desktop screenshot](screenshots/desktop-uk.png) · [Swedish mobile screenshot](screenshots/mobile-sv.png)
 
-Use Python 3.14 and Node.js 24. Install dependencies in a local virtual environment and the local npm project. Dependency declarations follow the framework versions recorded in the source project's dependency manifests; independent registry resolution and lockfile generation are pending.
+## Run locally
 
-Terminal 1 (from the portfolio root):
+Use Python 3.13, uv and Node.js 24. Install the exact versions recorded in the lockfiles.
+
+Terminal 1 from the portfolio root.
 
 ```bash
 cd examples/full-stack/backend
-python3 -m venv .venv
+uv venv --python 3.13
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+uv pip sync --require-hashes requirements.lock
 python manage.py test
 python manage.py runserver 127.0.0.1:8000 --noreload
 ```
 
-Terminal 2 (from the portfolio root):
+Terminal 2 from the portfolio root.
 
 ```bash
 cd examples/full-stack/frontend
-npm install
+npm ci
 npm test
 npm run build
 npm run dev
 ```
 
-Open http://127.0.0.1:5173/. The Vite development proxy forwards /api to the loopback backend. The two processes are for local learning only, not public hosting. No CORS configuration or secrets are needed. Do not bind these development services to a public interface.
+Open [the local demo](http://127.0.0.1:5173/). Vite proxies browser calls under `/api` to the loopback Django server. Keep both development servers bound to loopback.
+
+Regenerate the Python lock after editing `requirements.in` with `uv pip compile --python-version 3.13 --universal --generate-hashes --no-annotate --no-header requirements.in -o requirements.lock`. Update npm dependencies through `npm install` and commit the resulting `package-lock.json`.
 
 ## API contract
 
-- GET /api/notices/uk/ or /api/notices/sv/: an array of published notices with slug, locale, title and summary.
-- Unsupported locale: HTTP 400.
-- Write methods: HTTP 405.
-- Drafts are excluded by the backend, not merely hidden in the browser.
+- `GET /api/notices/uk/` and `GET /api/notices/sv/` return published notices with `slug`, `locale`, `title` and `summary`.
+- Unsupported locales return HTTP 400. Write methods return HTTP 405.
+- The API filters drafts and the client validates the response shape and requested locale.
 
-The frontend validates unknown JSON at runtime, rejects cross-locale responses and handles loading, empty and error states. Language switching cancels the old request. Native buttons, document language and keyboard focus styles are included as accessibility-oriented design, not verified conformance.
+Changing language aborts the previous request and updates the document language. The UI provides localized loading, empty and error states. Keyboard users can trigger retries and retain a meaningful focus position as the results update.
 
-## Validation status — 14 December 2026
+## Local validation
 
 | Check | Result |
 | --- | --- |
-| Python catalog tests, Python 3.13.5 | 4/4 PASS |
-| TypeScript strict contract compilation, 5.8.3 | PASS |
-| Node.js 22.16.0 contract tests | 5/5 PASS |
-| Django/DRF request tests | Prepared; not run |
-| React typecheck, Vite build and browser smoke | Not run |
-| Dependency resolution and lockfile | Pending |
-
-The available environment lacked Django, DRF and React; package registry access was unavailable. The isolated catalog/contract tests do not establish end-to-end functionality. Before describing this demo as runnable and verified, install dependencies, commit the generated lockfile after review, run the framework tests and build, then manually check both languages, retry/error behavior, and keyboard navigation.
-
-The separate [content resolution example](../content-resolution/README.md) remains the dependency-light verified example.
+| Python 3.13.5, Django 5.2.20 and DRF 3.18.3 | 7 tests passed |
+| Node.js 24, TypeScript 7 and Vite 8 | 5 contract tests passed, typecheck and build passed |
+| Chromium | Ukrainian and Swedish, real API requests, keyboard focus, 320/390/768 px reflow, empty states and error recovery passed |

@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from "react";
+import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { decodeNotices, type Locale, type Notice } from "./contract";
 import "./style.css";
@@ -21,7 +21,7 @@ type LoadState =
   | { kind: "error" }
   | { kind: "ready"; items: Notice[] };
 
-function Notices({ locale }: { locale: Locale }) {
+function Notices({ locale, onRetry }: { locale: Locale; onRetry: () => void }) {
   const [state, setState] = useState<LoadState>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
   const t = copy[locale];
@@ -45,8 +45,15 @@ function Notices({ locale }: { locale: Locale }) {
   }, [locale, attempt]);
 
   if (state.kind === "loading") return <p role="status">{t.loading}</p>;
-  if (state.kind === "error") return <div><p role="alert">{t.error}</p>
-    <button onClick={() => setAttempt(n => n + 1)}>{t.retry}</button></div>;
+  if (state.kind === "error") return (
+    <div>
+      <p role="alert">{t.error}</p>
+      <button onClick={() => {
+        onRetry();
+        setAttempt(n => n + 1);
+      }}>{t.retry}</button>
+    </div>
+  );
   if (!state.items.length) return <p role="status">{t.empty}</p>;
   return <ul className="notices">{state.items.map(item => (
     <li key={item.slug}><article><h2>{item.title}</h2><p>{item.summary}</p></article></li>
@@ -54,6 +61,7 @@ function Notices({ locale }: { locale: Locale }) {
 }
 
 function App() {
+  const heading = useRef<HTMLHeadingElement>(null);
   const [locale, setLocale] = useState<Locale>("uk");
   const t = copy[locale];
   useEffect(() => { document.documentElement.lang = locale; }, [locale]);
@@ -65,9 +73,9 @@ function App() {
         <button lang="uk" aria-pressed={locale === "uk"} onClick={() => setLocale("uk")}>Українська</button>
         <button lang="sv" aria-pressed={locale === "sv"} onClick={() => setLocale("sv")}>Svenska</button>
       </div>
-      <h1>{t.heading}</h1>
+      <h1 ref={heading} tabIndex={-1}>{t.heading}</h1>
     </header>
-    <Notices key={locale} locale={locale} />
+    <Notices key={locale} locale={locale} onRetry={() => heading.current?.focus()} />
   </main>;
 }
 
