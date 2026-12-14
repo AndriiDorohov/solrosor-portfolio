@@ -2,7 +2,7 @@
 
 **Technical portfolio · Public beta · Active development**
 
-[Visit SOLROSOR](https://solrosor.se) · [Architecture](docs/architecture.md) · [Engineering case studies](docs/engineering.md) · [Runnable Python example](examples/content-resolution/README.md)
+[Visit SOLROSOR](https://solrosor.se) · [Architecture](docs/architecture.md) · [Engineering case studies](docs/engineering.md) · [Runnable Python example](examples/content-resolution/README.md) · [Full-stack demo (preview)](examples/full-stack/README.md)
 
 SOLROSOR is a bilingual, mobile-first community website for Ukrainians living in Sweden. It brings Ukrainian- and Swedish-language editorial content, community information and practical resources into a single accessible experience.
 
@@ -59,6 +59,6 @@ The project is developed as a hands-on full-stack and DevOps portfolio with AI-a
 
 ## Repository status
 
-This edition contains architecture and engineering documentation plus a small, independently written [runnable Python example](examples/content-resolution/README.md) with Python and TypeScript contract tests (16 passing tests locally). It uses synthetic records and illustrates a concept rather than reproducing the private implementation. A non-active Docker/CI illustration is included; its container and hosted CI execution remain unverified. A full React/Django demonstration and further selected code samples remain planned. No production configuration, credentials or user records are distributed here.
+This edition contains architecture and engineering documentation plus a small, independently written [runnable Python example](examples/content-resolution/README.md) with Python and TypeScript contract tests (16 passing tests locally). It uses synthetic records and illustrates a concept rather than reproducing the private implementation. A non-active Docker/CI illustration is included; its container and hosted CI execution remain unverified. A [React/TypeScript + Django REST Framework demo](examples/full-stack/README.md) is prepared, with nine additional isolated tests passing. Framework installation, HTTP integration tests, frontend build and browser acceptance remain pending; this is a source preview, not a verified runnable release. No production configuration, credentials or user records are distributed here.
 
 Last reviewed: 14 December 2026.

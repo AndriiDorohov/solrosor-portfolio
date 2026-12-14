@@ -47,10 +47,14 @@ flowchart LR
 
 The [bilingual content resolution example](../examples/content-resolution/README.md) demonstrates locale selection, publication filtering, a strict TypeScript response contract and deterministic tests with synthetic data. Three tests exercise the Python CLI from Node.js. The illustrative Dockerfile and inactive manual CI template document a test/build/smoke workflow without deployment; their execution is pending. It is independently written portfolio code, not the production implementation.
 
+## Full-stack demonstration preview
+
+The [community notices demo](../examples/full-stack/README.md) connects a read-only Django REST Framework API with a React/TypeScript interface. The synthetic catalog and response decoder passed isolated tests; the framework runtime and browser acceptance remain pending. It deliberately omits production SSR, authentication, CMS and persistence to keep the learning scope small.
+
 ## Next portfolio additions
 
 - Further self-contained code examples with synthetic data.
-- A runnable local demonstration with reproducible tests.
+- Complete dependency resolution, framework tests, browser acceptance and reproducible setup for the full-stack demo.
 - Selected performance measurements with stated methods and baselines.
 - Public-page screenshots after content and image-rights review.
 
