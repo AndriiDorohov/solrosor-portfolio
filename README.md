@@ -53,7 +53,7 @@ See [engineering case studies](docs/engineering.md) for the reasoning behind the
 
 ## Project ownership and development
 
-Project owner: [Andrii Dorohov](https://github.com/AndriiDorohov).
+Project owner: [Andrii (@AndriiDorohov)](https://github.com/AndriiDorohov).
 
 The project is developed as a hands-on full-stack and DevOps portfolio with AI-assisted engineering workflows. The owner defines product direction, reviews changes and operates the release process. The showcase describes the project architecture and engineering practices rather than claiming that every implementation was written manually.
 
